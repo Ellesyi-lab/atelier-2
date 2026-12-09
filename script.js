@@ -10,26 +10,24 @@ const clearButton = document.querySelector(".clear-button");
 
 itemForm.addEventListener("submit", (event) => {
     event.preventDefault()
-    console.log(itemInput.value);
     if (itemInput.value === "") {
-        return
-    }else{
-const item = document.createElement ("li");
-item.textContent = itemInput.value;
-console.log(item);
-shoppingList.appendChild(item);
+        return;
+    } else {
+        const item = document.createElement("li");
+        item.textContent = itemInput.value;
+
+        shoppingList.appendChild(item);
+        itemInput.value = "";
+        updateCount();
     }
-}) 
+})
+
+const updateCount = () => {
+    const nbArticles = shoppingList.querySelectorAll("li").length;
+    itemCount.textContent = nbArticles <= 1 ? nbArticles + " article" : nbArticles + " articles";
+}
 
 
 
-const picture =document.querySelector("img");
-console.log(picture);
 
-
- 
-recipeTitle.style.color = "purple"
-
-// en CSS le changement de couleur s'écrit 
-// background-color : "pruple"
 
